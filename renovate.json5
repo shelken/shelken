@@ -16,10 +16,14 @@
   },
   packageRules: [
     {
-      description: "GitHub Actions：digest 锁定与 minor/patch 自动合并，major 走人工",
+      description: "GitHub Actions：为所有 Action 锁定 digest",
       matchManagers: ["github-actions"],
-      matchUpdateTypes: ["patch", "minor", "pin"],
       pinDigests: true,
+    },
+    {
+      description: "GitHub Actions：minor/patch/digest 自动合并，major 走人工",
+      matchManagers: ["github-actions"],
+      matchUpdateTypes: ["patch", "minor", "pin", "pinDigest", "digest"],
       automerge: true,
       groupName: "GitHub Actions Dependencies",
     },
