@@ -1,0 +1,55 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: ["config:recommended"],
+  timezone: "Asia/Shanghai",
+  schedule: ["* 0-3 * * *"],
+  labels: ["dependencies", "renovate"],
+  commitMessagePrefix: "chore(deps):",
+  commitMessageAction: "update",
+  rebaseWhen: "conflicted",
+  prConcurrentLimit: 20,
+  prHourlyLimit: 0,
+  platformAutomerge: true,
+  lockFileMaintenance: {
+    enabled: true,
+    schedule: ["* 0-3 * * 1"],
+  },
+  packageRules: [
+    {
+      description: "GitHub Actions：为所有 Action 锁定 digest",
+      matchManagers: ["github-actions"],
+      pinDigests: true,
+    },
+    {
+      description: "GitHub Actions：minor/patch/digest 自动合并，major 走人工",
+      matchManagers: ["github-actions"],
+      matchUpdateTypes: ["patch", "minor", "pin", "pinDigest", "digest"],
+      automerge: true,
+      groupName: "GitHub Actions Dependencies",
+    },
+    {
+      description: "npm 依赖 minor/patch 合组，CI 通过后自动合并",
+      matchManagers: ["npm"],
+      matchUpdateTypes: ["patch", "minor"],
+      groupName: "npm minor & patch",
+      automerge: true,
+    },
+    {
+      description: "oxlint 与 @oxlint/plugins（含 overrides）需同版本联动",
+      matchPackageNames: ["oxlint", "@oxlint/plugins"],
+      groupName: "oxlint",
+    },
+    {
+      description: "anti-slop 以锁 sha 的 git 依赖引入：digest 更新单独 PR，人工审查",
+      matchPackageNames: ["oxlint-plugin-anti-slop"],
+      matchUpdateTypes: ["digest"],
+      schedule: ["* 0-3 * * 1"],
+    },
+    {
+      description: "mise 工具每周合为一个 PR，人工合并",
+      matchManagers: ["mise"],
+      groupName: "mise tools",
+      schedule: ["* 0-3 * * 1"],
+    },
+  ],
+}

@@ -10,11 +10,11 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@oxlint/plugins": "1.93.0",
-    "oxlint": "^1.93.0",
+    "@oxlint/plugins": "1.97.0",
+    "oxlint": "^1.97.0",
     "oxlint-plugin-anti-slop": "github:dmmulroy/anti-slop#13909c9e07590f5a85d93c62712259fe14a883f7"
   },
   "overrides": {
-    "@oxlint/plugins": "1.93.0"
+    "@oxlint/plugins": "1.97.0"
   }
 }
