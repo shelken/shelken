@@ -457,7 +457,7 @@ export function buildHarnessSvg(
     ["claude", "Claude", 200],
     ["codex", "Codex", 265],
     ["opencode", "OpenCode", 330],
-    ["agy", "Antigravity", 400],
+    ["agy", "Antigravity", 410],
   ];
 
   lines.push(`  ${svgText(30, 198, "Harness:", { fill: PALETTE.foot, size: 11, font: harnessFont, weight: "" })}`);
