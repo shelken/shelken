@@ -2,7 +2,7 @@
  * 用量管线类型与配置契约
  */
 
-export const CLIENTS = ["omp", "pi", "claude", "codex", "opencode"] as const;
+export const CLIENTS = ["omp", "pi", "claude", "codex", "opencode", "agy"] as const;
 
 export type Client = (typeof CLIENTS)[number];
 
@@ -11,7 +11,7 @@ export function isClient(value: string): value is Client {
 }
 
 // 主力客户端各自独占一张单客户端卡片（<client>.svg）
-export const PRIMARY_CLIENTS: Client[] = ["omp", "pi"];
+export const PRIMARY_CLIENTS: Client[] = ["omp", "pi", "agy"];
 export const HISTORICAL_CLIENTS: Client[] = ["codex", "opencode", "claude"];
 
 /**
@@ -23,6 +23,7 @@ export const ACCENT: Record<Client, string> = {
   claude: "#f5a97f", // peach
   codex: "#8aadf4", // blue
   opencode: "#8bd5ca", // teal
+  agy: "#a6da95", // green
 };
 
 export const TITLE: Record<Client, string> = {
@@ -31,6 +32,7 @@ export const TITLE: Record<Client, string> = {
   claude: "Claude Code",
   codex: "Codex",
   opencode: "OpenCode",
+  agy: "Antigravity",
 };
 
 export const PALETTE = {

@@ -284,6 +284,7 @@ describe("UsageStore - 时序连续打卡与全量聚合", () => {
       claude: [],
       codex: [],
       opencode: [],
+      agy: [],
     };
 
     const agg = aggregateUsage(mockDataset);
@@ -566,6 +567,7 @@ describe("Card Visualizers - SVG 渲染适配器", () => {
       codex: [day("2026-01-01", 5_000_000_000, "legacy-model"), day("2026-11-01", 100, "fresh-model")],
       opencode: [],
       claude: [],
+      agy: [],
     };
 
     const svg = buildHistorySvg(data);
@@ -619,6 +621,7 @@ describe("Card Visualizers - SVG 渲染适配器", () => {
           modelBreakdowns: [{ modelName: "claude-3-5-sonnet", inputTokens: 100, outputTokens: 50, cacheReadTokens: 350, cacheCreationTokens: 0, cost: 0.02 }],
         },
       ],
+      agy: [],
     };
 
     const svg = buildHistorySvg(historyData);
@@ -653,6 +656,7 @@ describe("Card Visualizers - SVG 渲染适配器", () => {
       claude: [],
       codex: [],
       opencode: [],
+      agy: [],
     };
 
     const agg = aggregateUsage(mockDataset);
