@@ -16,8 +16,9 @@
   },
   packageRules: [
     {
-      description: "GitHub Actions：digest 锁定并自动合并",
+      description: "GitHub Actions：digest 锁定与 minor/patch 自动合并，major 走人工",
       matchManagers: ["github-actions"],
+      matchUpdateTypes: ["patch", "minor", "pin"],
       pinDigests: true,
       automerge: true,
       groupName: "GitHub Actions Dependencies",
@@ -36,9 +37,8 @@
     },
     {
       description: "anti-slop 以锁 sha 的 git 依赖引入：digest 更新单独 PR，人工审查",
-      matchPackageNames: ["oxlint-plugin-anti-slop", "github:dmmulroy/anti-slop"],
+      matchPackageNames: ["oxlint-plugin-anti-slop"],
       matchUpdateTypes: ["digest"],
-      groupName: null,
       schedule: ["* 0-3 * * 1"],
     },
     {
