@@ -3,7 +3,7 @@
  * 多 Harness 编码助手用量：ccusage 导出 → ~/.session-stats/<client>/{daily,sessions}.json（增量冻结），渲染 assets/usage/*.svg，同步 README。
  *
  * 用法:
- *   bun scripts/harness-usage.ts export [--client omp|pi|claude|codex|opencode|all]
+ *   bun scripts/harness-usage.ts export [--client omp|pi|claude|codex|opencode|agy|all]
  *   bun scripts/harness-usage.ts render
  *   bun scripts/harness-usage.ts sync [--client all] [--commit] [--push]
  */
@@ -212,6 +212,10 @@ export function ccusageCmd(client: Client, sub: "daily" | "session"): string[] {
     const sessionsDir = join(agentDir, "sessions");
 
     return [...base, "pi", sub, "--pi-path", sessionsDir, "--json", "--offline"];
+  }
+
+  if (client === "agy") {
+    return [...base, "antigravity", sub, "--json", "--offline"];
   }
 
   return [...base, client, sub, "--json", "--offline"];
@@ -610,7 +614,7 @@ export async function main(): Promise<void> {
 多 Harness 编码助手用量导出与 SVG 渲染 (TypeScript / Bun)
 
 用法:
-  bun scripts/harness-usage.ts export [--client omp|pi|claude|codex|opencode|all]
+  bun scripts/harness-usage.ts export [--client omp|pi|claude|codex|opencode|agy|all]
   bun scripts/harness-usage.ts render
   bun scripts/harness-usage.ts sync [--client all] [--commit] [--push]
 `);
